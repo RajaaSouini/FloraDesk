@@ -13,12 +13,12 @@
                 <img src="./assets/icons/feuille.png" alt="Logo de la page" class="size-12 bg-[#1F6B3A] p-2 rounded-xl ">
                 <h1 class="text-2xl font-bold">FloraDesk</h1>
             </div>
-            <button><img src="./assets/icons/ajouter-un-symbole-en-croix.png" alt="Icon ajouter-un-symbole-en-croix" class="size-12  bg-[#1F6B3A] p-2 rounded-xl"></button>
+            <button id="btn-ajout"><img src="./assets/icons/ajouter-un-symbole-en-croix.png" alt="Icon ajouter-un-symbole-en-croix" class="size-12  bg-[#1F6B3A] p-2 rounded-xl"></button>
         </nav>
         
     </header>
-    <aside class="fixed inset-0 z-50 overflow-y-auto   border mx-auto border-[#A9B8A6] bg-white w-[90%] p-4 m-4 rounded-xl md:w-[60%] lg:w-[40%]">
-        <div>
+    <aside id="formulaire-ajout" class="hidden fixed inset-0  backdrop-blur-sm  z-50 overflow-y-auto   border mx-auto border-[#A9B8A6] bg-white w-[90%] p-4 m-4 rounded-xl md:w-[60%] lg:w-[40%] backdrop-blur-sm ">
+        <div class="mb-10">
             <p class="text-[#A9B8A6] ">NOUVELLE REFERENCE</p>
             <h2 class="text-[#12301F] font-bold text-2xl">Ajouter une plante</h2>
             <p class="text-[#A9B8A6]">Renseignez les informations de votre inventaire</p>
@@ -59,6 +59,7 @@
                 <span class="error-msg text-[#8F1C13]"></span>
             </div>
             <button class="bg-[#1F6B3A] text-white p-4 rounded-xl">Ajouter plante</button>
+            <button id="fermerModal" class="bg-white text-[#1F6B3A] border border-[#1F6B3A] p-4 rounded-xl">Annuler</button>
         </form>
 
     </aside>
