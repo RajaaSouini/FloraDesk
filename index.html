@@ -17,7 +17,51 @@
         </nav>
         
     </header>
+    <aside class="fixed inset-0 z-50 overflow-y-auto   border mx-auto border-[#A9B8A6] bg-white w-[90%] p-4 m-4 rounded-xl md:w-[60%] lg:w-[40%]">
+        <div>
+            <p class="text-[#A9B8A6] ">NOUVELLE REFERENCE</p>
+            <h2 class="text-[#12301F] font-bold text-2xl">Ajouter une plante</h2>
+            <p class="text-[#A9B8A6]">Renseignez les informations de votre inventaire</p>
+        </div>
+        <form action="" class="flex flex-col gap-8">
+            <div class="flex flex-col gap-4">
+                <label for="name" class="text-[#1F6B3A] font-mono">Nom de la plante</label>
+                <input type="text" class="border border-[#1F6B3A] rounded-xl p-2">
+                <span class="error-msg text-[#8F1C13]">error msg</span>
+            </div>
+            <div  class="flex flex-col gap-4">
+                <label for="" class="text-[#1F6B3A] font-mono">Exposition</label>
+                <input type="text" class="border border-[#1F6B3A] rounded-xl  p-2">
+                <span class="error-msg text-[#8F1C13]"></span>
+            </div>
+            <div  class="flex flex-col gap-4">
+                <label for="" class="text-[#1F6B3A] font-mono">Catégorie</label>
+                <select name="" id="" class="border border-[#1F6B3A] rounded-xl  p-2">
+                    <option value="">premiere option</option>
+                    <option value=""></option>
+                    <option value=""></option>
+                </select>
+                <span class="error-msg text-[#8F1C13]"></span>
+            </div>
+            <div  class="flex flex-col gap-4">
+                <label for="" class="text-[#1F6B3A] font-mono">Quantité</label>
+                <input type="number" class="border border-[#1F6B3A] rounded-xl  p-2">
+                <span class="error-msg text-[#8F1C13]"></span>
+            </div>
+            <div  class="flex flex-col gap-4">
+                <label for="" class="text-[#1F6B3A] font-mono">Prix</label>
+                <input type="number" class="border border-[#1F6B3A] rounded-xl  p-2">
+                <span class="error-msg text-[#8F1C13]"></span>
+            </div>
+            <div  class="flex flex-col gap-4">
+                <label for="" class="text-[#1F6B3A] font-mono">Image</label>
+                <input type="file" class="border border-[#1F6B3A] rounded-xl  p-2">
+                <span class="error-msg text-[#8F1C13]"></span>
+            </div>
+            <button class="bg-[#1F6B3A] text-white p-4 rounded-xl">Ajouter plante</button>
+        </form>
 
+    </aside>
     <main>
         <section class="lg:flex items-center lg:justify-around">
             <div class="flex flex-col text-center p-4 gap-4 justify-around md:flex md:flex-row">
