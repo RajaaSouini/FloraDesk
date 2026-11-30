@@ -10,10 +10,10 @@
     <header>
         <nav class="flex justify-between  bg-white p-4">
             <div class="flex items-center gap-4">
-                <img src="./assets/icons/feuille.png" alt="Logo de la page" class="size-12 bg-[#1F6B3A] p-2 rounded-xl ">
+                <img src="./assets/icons/feuille.png" alt="Logo de la page" class="size-12 bg-[#F3F6F0] p-2 rounded-xl ">
                 <h1 class="text-2xl font-bold">FloraDesk</h1>
             </div>
-            <button id="btn-ajout"><img src="./assets/icons/ajouter-un-symbole-en-croix.png" alt="Icon ajouter-un-symbole-en-croix" class="size-12  bg-[#1F6B3A] p-2 rounded-xl"></button>
+            <button id="btn-ajout"><img src="./assets/icons/ajouter-un-symbole-en-croix.png" alt="Icon ajouter-un-symbole-en-croix" class="size-12  bg-[#F3F6F0] p-2 rounded-xl"></button>
         </nav>
         
     </header>
@@ -74,11 +74,11 @@
                     <p>Unités en stock</p>
                     <span class="text-2xl">161</span>
                 </div>
-                <div class="font-mono bg-[#1F6B3A]  p-4 rounded-xl text-white ">
+                <div class="font-mono bg-white p-4 rounded-xl border border-[#A9B8A6] ">
                     <p>Valeur du stock</p>
                     <span class="text-2xl">9885 DH</span>
                 </div>
-                <div class="font-mono bg-[#E6B8B4] text-[#8F1C13]  p-4 rounded-xl border">
+                <div class="font-mono bg-white p-4 rounded-xl border border-[#A9B8A6] ">
                     <p>Stock critique</p>
                     <span class="text-2xl">3</span>
                 </div>
@@ -108,21 +108,24 @@
                 </p>
             </div>
         </section>
-        <section class="flex flex-wrap gap-4 p-4 lg:flex lg:flex-row bg-white m-4 p-4 rounded-xl border border-[#A9B8A6]">
-            <input type="text" placeholder="charcher une plante" class="border border-[#A9B8A6] rounded-xl p-2 bg-white w-[100%] lg:w-[50%]">
-            <div>
-                <select name="" id="" class="border border-[#A9B8A6] rounded-xl p-2 bg-white ">
-                    <option value="">Catégorie : toute</option>
-                    <option value="">Op1</option>
-                    <option value="">oP2</option>
-                    <option value="">Op3</option>
-                </select>
-                <select name="" id="" class="border border-[#A9B8A6] rounded-xl p-2 bg-white"> 
-                    <option value="">Nom (A-Z)</option>
-                    <option value="">A-Z</option>
-                    <option value="">Z-A</option>
-                </select>
-            </div>
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-4 m-4 p-4 bg-white rounded-xl border border-[#A9B8A6]">
+            <input type="text" placeholder="Chercher une plante"
+                class="col-span-2 w-full border border-[#A9B8A6] rounded-xl p-2 bg-white">
+
+            <select name="categorie" id="categorie"
+                    class="w-full border border-[#A9B8A6] rounded-xl p-2 bg-white">
+                <option value="">Catégorie : toute</option>
+                <option value="">Op1</option>
+                <option value="">Op2</option>
+                <option value="">Op3</option>
+            </select>
+
+            <select name="tri" id="tri"
+                    class="w-full border border-[#A9B8A6] rounded-xl p-2 bg-white">
+                <option value="">Nom (A-Z)</option>
+                <option value="">A-Z</option>
+                <option value="">Z-A</option>
+            </select>
         </section>
         <section class="md:grid md:grid-cols-2 lg:grid lg:grid-cols-4" id="cards-container">
             
