@@ -1,4 +1,13 @@
 import { chargerData } from "./services/api.js";
+import { renderPlantes } from "./ui/cards.js";
 
-const ArrayDataPrincipale =await chargerData();
-console.log(ArrayDataPrincipale);
+export const ArrayDataPrincipale =await chargerData();
+
+function init(){
+    try{
+        renderPlantes();
+    }catch(error){
+        console.log(error);
+    }
+}
+init();
