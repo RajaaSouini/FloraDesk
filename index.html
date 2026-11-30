@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="./src/output.css" rel="stylesheet">
+</head>
+<body class="bg-[#F3F6F0]">
+    <header>
+        <nav class="flex justify-between  bg-white p-4">
+            <div class="flex items-center gap-4">
+                <img src="./assets/icons/feuille.png" alt="Logo de la page" class="size-12 bg-[#1F6B3A] p-2 rounded-xl ">
+                <h1 class="text-2xl font-bold">FloraDesk</h1>
+            </div>
+            <button><img src="./assets/icons/ajouter-un-symbole-en-croix.png" alt="Icon ajouter-un-symbole-en-croix" class="size-12  bg-[#1F6B3A] p-2 rounded-xl"></button>
+        </nav>
+        
+    </header>
+
+    <main>
+        <section class="lg:flex items-center lg:justify-around">
+            <div class="flex flex-col text-center p-4 gap-4 justify-around md:flex md:flex-row">
+                <div class="font-mono bg-white p-4 rounded-xl border border-[#A9B8A6] ">
+                    <p>Références</p>
+                    <span class="text-2xl">8</span>
+                </div>
+                <div class="font-mono bg-white  p-4 rounded-xl border border-[#A9B8A6] ">
+                    <p>Unités en stock</p>
+                    <span class="text-2xl">161</span>
+                </div>
+                <div class="font-mono bg-[#1F6B3A]  p-4 rounded-xl text-white ">
+                    <p>Valeur du stock</p>
+                    <span class="text-2xl">9885 DH</span>
+                </div>
+                <div class="font-mono bg-[#E6B8B4] text-[#8F1C13]  p-4 rounded-xl border">
+                    <p>Stock critique</p>
+                    <span class="text-2xl">3</span>
+                </div>
+            </div>
+
+            <div class="text-[#123A5E] bg-[#E2EEF8] p-4 m-4 rounded-xl flex flex-col gap-8 lg:w-[50%]">
+                <h2 class="text-[#123A5E] text-xl font-bold">Météo de la ferme</h2>
+                <div class="flex gap-8">
+                    <input type="text" placeholder="Nom de la ville" class="bg-white p-2 text-[#8FB2D1] rounded-xl w-[60%] border border-[#123A5E]">
+                    <button type="button" class="bg-[#123A5E] text-white p-2 rounded-xl w-[30%]">Chercher</button>
+                </div>
+                <div class="flex justify-between items-center">
+                    <p class="text-3xl font-bold">19°C</p>
+                    <div class="flex flex-col gap-4">
+                        <div class="flex gap-2">
+                            <p>Vent</p>
+                            <span class="font-bold">14 Km/h</span>
+                        </div>
+                        <div class="flex gap-2">
+                            <p>Pluie</p>
+                            <span class="font-bold">0,4 mm</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="bg-white p-4 rounded-xl font-bold">
+                    Risque de pluie : réduire l'arrosage extérieur.
+                </p>
+            </div>
+        </section>
+        <section class="flex flex-wrap gap-4 p-4 lg:flex lg:flex-row bg-white m-4 p-4 rounded-xl border border-[#A9B8A6]">
+            <input type="text" placeholder="charcher une plante" class="border border-[#A9B8A6] rounded-xl p-2 bg-white w-[100%] lg:w-[50%]">
+            <div>
+                <select name="" id="" class="border border-[#A9B8A6] rounded-xl p-2 bg-white ">
+                    <option value="">Catégorie : toute</option>
+                    <option value="">Op1</option>
+                    <option value="">oP2</option>
+                    <option value="">Op3</option>
+                </select>
+                <select name="" id="" class="border border-[#A9B8A6] rounded-xl p-2 bg-white"> 
+                    <option value="">Nom (A-Z)</option>
+                    <option value="">A-Z</option>
+                    <option value="">Z-A</option>
+                </select>
+            </div>
+        </section>
+        <section class="md:grid md:grid-cols-2 lg:grid lg:grid-cols-4">
+            <article class="bg-white border border-[#A9B8A6] m-4 p-4 rounded-xl flex flex-col gap-8">
+                <div class="flex gap-4">
+                    <img src="./assets/images/alovera.jpg" alt="" class="w-[30%] rounded-xl">
+                    <div class="flex flex-col gap-4">
+                        <span class="bg-[#B42318] text-white p-1 rounded-xl text-center">Stock critique</span>
+                        <div>
+                            <h3 class="text-xl font-bold">Aloe vera</h3>
+                            <p class="font-mono">description 1</p>
+                            <p class="font-mono">description 2</p>
+                        </div>
+                        <div class="flex justify-between font-bold">
+                            <p class="text-[#B42318]">4 unités /</p>
+                            <p>45 DH</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-around gap-2">
+                    <button class="text-[#1F6B3A] text-xl border border-[#1F6B3A] p-2 rounded-xl w-[50%]">Modifier</button>
+                    <button class="text-[#B42318] text-xl border border-[#B42318] p-2 rounded-xl w-[50%]">Supprimer</button>
+                </div>
+            </article>
+            <article class="bg-white border border-[#A9B8A6] m-4 p-4 rounded-xl flex flex-col gap-8">
+                <div class="flex gap-4">
+                    <img src="./assets/images/alovera.jpg" alt="" class="w-[30%] rounded-xl">
+                    <div class="flex flex-col gap-4">
+                        <span class="bg-[#B42318] text-white p-1 rounded-xl text-center">Stock critique</span>
+                        <div>
+                            <h3 class="text-xl font-bold">Aloe vera</h3>
+                            <p class="font-mono">description 1</p>
+                            <p class="font-mono">description 2</p>
+                        </div>
+                        <div class="flex justify-between font-bold">
+                            <p class="text-[#B42318]">4 unités /</p>
+                            <p>45 DH</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-around gap-2">
+                    <button class="text-[#1F6B3A] text-xl border border-[#1F6B3A] p-2 rounded-xl w-[50%]">Modifier</button>
+                    <button class="text-[#B42318] text-xl border border-[#B42318] p-2 rounded-xl w-[50%]">Supprimer</button>
+                </div>
+            </article>
+            <article class="bg-white border border-[#A9B8A6] m-4 p-4 rounded-xl flex flex-col gap-8">
+                <div class="flex gap-4">
+                    <img src="./assets/images/alovera.jpg" alt="" class="w-[30%] rounded-xl">
+                    <div class="flex flex-col gap-4">
+                        <span class="bg-[#B42318] text-white p-1 rounded-xl text-center">Stock critique</span>
+                        <div>
+                            <h3 class="text-xl font-bold">Aloe vera</h3>
+                            <p class="font-mono">description 1</p>
+                            <p class="font-mono">description 2</p>
+                        </div>
+                        <div class="flex justify-between font-bold">
+                            <p class="text-[#B42318]">4 unités /</p>
+                            <p>45 DH</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-around gap-2">
+                    <button class="text-[#1F6B3A] text-xl border border-[#1F6B3A] p-2 rounded-xl w-[50%]">Modifier</button>
+                    <button class="text-[#B42318] text-xl border border-[#B42318] p-2 rounded-xl w-[50%]">Supprimer</button>
+                </div>
+            </article>
+            <article class="bg-white border border-[#A9B8A6] m-4 p-4 rounded-xl flex flex-col gap-8">
+                <div class="flex gap-4">
+                    <img src="./assets/images/alovera.jpg" alt="" class="w-[30%] rounded-xl">
+                    <div class="flex flex-col gap-4">
+                        <span class="bg-[#B42318] text-white p-1 rounded-xl text-center">Stock critique</span>
+                        <div>
+                            <h3 class="text-xl font-bold">Aloe vera</h3>
+                            <p class="font-mono">description 1</p>
+                            <p class="font-mono">description 2</p>
+                        </div>
+                        <div class="flex justify-between font-bold">
+                            <p class="text-[#B42318]">4 unités /</p>
+                            <p>45 DH</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-around gap-2">
+                    <button class="text-[#1F6B3A] text-xl border border-[#1F6B3A] p-2 rounded-xl w-[50%]">Modifier</button>
+                    <button class="text-[#B42318] text-xl border border-[#B42318] p-2 rounded-xl w-[50%]">Supprimer</button>
+                </div>
+            </article>
+            <article class="bg-white border border-[#A9B8A6] m-4 p-4 rounded-xl flex flex-col gap-8">
+                <div class="flex gap-4">
+                    <img src="./assets/images/alovera.jpg" alt="" class="w-[30%] rounded-xl">
+                    <div class="flex flex-col gap-4">
+                        <span class="bg-[#B42318] text-white p-1 rounded-xl text-center">Stock critique</span>
+                        <div>
+                            <h3 class="text-xl font-bold">Aloe vera</h3>
+                            <p class="font-mono">description 1</p>
+                            <p class="font-mono">description 2</p>
+                        </div>
+                        <div class="flex justify-between font-bold">
+                            <p class="text-[#B42318]">4 unités /</p>
+                            <p>45 DH</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-around gap-2">
+                    <button class="text-[#1F6B3A] text-xl border border-[#1F6B3A] p-2 rounded-xl w-[50%]">Modifier</button>
+                    <button class="text-[#B42318] text-xl border border-[#B42318] p-2 rounded-xl w-[50%]">Supprimer</button>
+                </div>
+            </article>
+        </section>
+
+    </main>
+</body>
+</html>
