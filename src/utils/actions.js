@@ -1,5 +1,7 @@
 import { ArrayDataPrincipale } from "../app.js";
 import { renderPlantes } from "../ui/cards.js";
+import { ShowModal } from "../ui/modal.js";
+import { remplirForm } from "./formulaire.js";
 
 export function actions(){
     document.addEventListener('click' , (event)=>{
@@ -14,14 +16,18 @@ export function actions(){
         if(index === -1) return ;
 
         const action = btnClique.dataset.action ;
-
-        // if(action === "modifier"){
- 
-        // }
+        
         if(action === "supprimer"){
             
             ArrayDataPrincipale.splice(index , 1);
             renderPlantes();
+        }
+
+        if(action === "modifier"){
+            ShowModal();
+            const plante = ArrayDataPrincipale[index];
+
+            remplirForm(plante);
         }
     })
 }

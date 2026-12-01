@@ -1,6 +1,5 @@
-
-const form = document.getElementById('formulaire-ajout');
-const header = document.querySelector('header');
+const form = document.getElementById('formulaire-ajout');      
+const header = document.querySelector('header');         
 const main = document.querySelector('main');
 
 export function ShowModal(){

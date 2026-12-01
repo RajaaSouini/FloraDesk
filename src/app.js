@@ -3,6 +3,7 @@ import { renderPlantes } from "./ui/cards.js";
 import { HideModal, ShowModal } from "./ui/modal.js";
 import { actions } from "./utils/actions.js";
 import { ajouterPlante } from "./utils/ajouter.js";
+import { viderForm } from "./utils/formulaire.js";
 
 export const ArrayDataPrincipale =await chargerData();
 const btnAjout = document.getElementById('btn-ajout');
@@ -13,7 +14,11 @@ function init(){
         //afficher les cartes
         renderPlantes();
         //show and hide modal functions
-        btnAjout.addEventListener('click' , ShowModal);
+        //btnAjout.addEventListener('click' , ShowModal);
+        btnAjout.addEventListener('click' , function(){
+            viderForm();
+            ShowModal();
+        });
         fermerModal.addEventListener('click' , HideModal);
         //appel d ajout 
         ajouterPlante();
