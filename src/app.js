@@ -1,6 +1,7 @@
 import { chargerData } from "./services/api.js";
 import { renderPlantes } from "./ui/cards.js";
 import { HideModal, ShowModal } from "./ui/modal.js";
+import { actions } from "./utils/actions.js";
 import { ajouterPlante } from "./utils/ajouter.js";
 
 export const ArrayDataPrincipale =await chargerData();
@@ -16,6 +17,7 @@ function init(){
         fermerModal.addEventListener('click' , HideModal);
         //appel d ajout 
         ajouterPlante();
+        actions();
 
     }catch(error){
         console.log(error);
