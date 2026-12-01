@@ -26,17 +26,17 @@
         <form action="" class="flex flex-col gap-8">
             <div class="flex flex-col gap-4">
                 <label for="name" class="text-[#1F6B3A] font-mono">Nom de la plante</label>
-                <input type="text" class="border border-[#1F6B3A] rounded-xl p-2">
+                <input id="nom" type="text" class="border border-[#1F6B3A] rounded-xl p-2">
                 <span class="error-msg text-[#8F1C13]">error msg</span>
             </div>
             <div  class="flex flex-col gap-4">
                 <label for="" class="text-[#1F6B3A] font-mono">Exposition</label>
-                <input type="text" class="border border-[#1F6B3A] rounded-xl  p-2">
+                <input id="exposition" type="text" class="border border-[#1F6B3A] rounded-xl  p-2">
                 <span class="error-msg text-[#8F1C13]"></span>
             </div>
             <div  class="flex flex-col gap-4">
                 <label for="" class="text-[#1F6B3A] font-mono">Catégorie</label>
-                <select name="" id="" class="border border-[#1F6B3A] rounded-xl  p-2">
+                <select  name="" id="categorie" class="border border-[#1F6B3A] rounded-xl  p-2">
                     <option value="">premiere option</option>
                     <option value=""></option>
                     <option value=""></option>
@@ -45,21 +45,21 @@
             </div>
             <div  class="flex flex-col gap-4">
                 <label for="" class="text-[#1F6B3A] font-mono">Quantité</label>
-                <input type="number" class="border border-[#1F6B3A] rounded-xl  p-2">
+                <input id="quantite" type="number" class="border border-[#1F6B3A] rounded-xl  p-2">
                 <span class="error-msg text-[#8F1C13]"></span>
             </div>
             <div  class="flex flex-col gap-4">
                 <label for="" class="text-[#1F6B3A] font-mono">Prix</label>
-                <input type="number" class="border border-[#1F6B3A] rounded-xl  p-2">
+                <input id="prix" type="number" class="border border-[#1F6B3A] rounded-xl  p-2">
                 <span class="error-msg text-[#8F1C13]"></span>
             </div>
             <div  class="flex flex-col gap-4">
                 <label for="" class="text-[#1F6B3A] font-mono">Image</label>
-                <input type="file" class="border border-[#1F6B3A] rounded-xl  p-2">
+                <input id="image" type="file" class="border border-[#1F6B3A] rounded-xl  p-2">
                 <span class="error-msg text-[#8F1C13]"></span>
             </div>
-            <button class="bg-[#1F6B3A] text-white p-4 rounded-xl">Ajouter plante</button>
-            <button id="fermerModal" class="bg-white text-[#1F6B3A] border border-[#1F6B3A] p-4 rounded-xl">Annuler</button>
+            <button data-action="ajouter" id="ajouter" class="bg-[#1F6B3A] text-white p-4 rounded-xl">Ajouter plante</button>
+            <button data-action="fermerModal" id="fermerModal" class="bg-white text-[#1F6B3A] border border-[#1F6B3A] p-4 rounded-xl">Annuler</button>
         </form>
 
     </aside>
