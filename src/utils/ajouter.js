@@ -1,6 +1,8 @@
 import { ArrayDataPrincipale } from "../app.js";
 import { renderPlantes } from "../ui/cards.js";
 import { HideModal } from "../ui/modal.js";
+import { avoirIdEnEdit, envoyeridEnEdit, viderForm } from "./formulaire.js";
+import { statistiques } from "./statistique.js";
 
 export function ajouterPlante(){
     const containerForm = document.querySelector('aside');
@@ -17,6 +19,7 @@ export function ajouterPlante(){
         const action = bouttonClique.dataset.action ;
 
         if(action === 'fermerModal'){
+            viderForm();
             HideModal();
             return;
         }
@@ -28,40 +31,60 @@ export function ajouterPlante(){
         const categorie = document.getElementById('categorie').value;
         const quantite = document.getElementById('quantite').value;
         const prix = document.getElementById('prix').value;
-        const image = document.getElementById('image');
+        
+        const idEdit = envoyeridEnEdit();
+        if(idEdit){
+            const index = ArrayDataPrincipale.findIndex((p) => p.id === idEdit);
 
-
-        const newPlante = {
-            "id":`plt-${ Date.now()}`, 
-            "name": nom,
-            "scientificName": nom,
-            "category": categorie,
-            "exposition": exposition,
-            "watering": "Faible",
-            "quantity": quantite,
-            "price":prix,
-            "image": "https://images.unsplash.com/photo-1463320726281-696a485928c7?auto=format&fit=crop&w=600&q=80"
-        }
-
-        const editId = containerForm.dataset.editId ; 
-        const index = ArrayDataPrincipale.findIndex((p)=> String(p.id) === editId);
-
-        if(index !== -1){
-            const ancienPlante = ArrayDataPrincipale[index];
-            ArrayDataPrincipale[index] = {
-                ...newPlante,
-                id: ancienPlante.id ,
-                scientificName : ancienPlante.scientificName ,
-                watering : ancienPlante.watering
+            if(index !== -1){
+                ArrayDataPrincipale[index] = {
+                    ...ArrayDataPrincipale[index],
+                    name : nom ,
+                    exposition : exposition ,
+                    category : categorie ,
+                    quantity : quantite ,
+                    price : prix
+                }
             }
         }else{
-            ArrayDataPrincipale.push(newPlante);
+            const newPlante = {
+                "id":`plt-${ Date.now()}`, 
+                "name": nom,
+                "scientificName": nom,
+                "category": categorie,
+                "exposition": exposition,
+                "watering": "Faible",
+                "quantity": quantite,
+                "price":prix,
+                "image": "https://images.unsplash.com/photo-1463320726281-696a485928c7?auto=format&fit=crop&w=600&q=80"
+            }
+
+            
+            ArrayDataPrincipale.push(newPlante); 
         }
-        delete containerForm.dataset.editId ;
+
+        // const newPlante = {
+        //     "id":`plt-${ Date.now()}`, 
+        //     "name": nom,
+        //     "scientificName": nom,
+        //     "category": categorie,
+        //     "exposition": exposition,
+        //     "watering": "Faible",
+        //     "quantity": quantite,
+        //     "price":prix,
+        //     "image": "https://images.unsplash.com/photo-1463320726281-696a485928c7?auto=format&fit=crop&w=600&q=80"
+        // }
+
+        
+        // ArrayDataPrincipale.push(newPlante);
+        
+        //delete containerForm.dataset.editId ;
 
         // ArrayDataPrincipale.push(newPlante);
         renderPlantes();
+        statistiques();
         HideModal();
+        viderForm();
 
     })
 }

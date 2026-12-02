@@ -23,7 +23,10 @@ function init(){
             viderForm();
             ShowModal();
         });
-        fermerModal.addEventListener('click' , HideModal);
+        fermerModal.addEventListener('click' , function(){
+            viderForm();
+            HideModal();
+        });
         //appel d ajout 
         ajouterPlante();
         actions();
