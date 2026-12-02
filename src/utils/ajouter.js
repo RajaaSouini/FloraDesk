@@ -8,10 +8,10 @@ export function ajouterPlante(){
     // const ajouter = document.getElementById('ajouter');
     // const annuler = document.getElementById('fermerModal');
 
-    containerForm.addEventListener('click' , (event) => {
-        event.preventDefault();
+    containerForm.addEventListener('click' , (event) => {   
         const bouttonClique = event.target.closest('button');
         if(!bouttonClique) return ;
+        event.preventDefault();
 
 
         const action = bouttonClique.dataset.action ;
@@ -43,7 +43,23 @@ export function ajouterPlante(){
             "image": "https://images.unsplash.com/photo-1463320726281-696a485928c7?auto=format&fit=crop&w=600&q=80"
         }
 
-        ArrayDataPrincipale.push(newPlante);
+        const editId = containerForm.dataset.editId ; 
+        const index = ArrayDataPrincipale.findIndex((p)=> String(p.id) === editId);
+
+        if(index !== -1){
+            const ancienPlante = ArrayDataPrincipale[index];
+            ArrayDataPrincipale[index] = {
+                ...newPlante,
+                id: ancienPlante.id ,
+                scientificName : ancienPlante.scientificName ,
+                watering : ancienPlante.watering
+            }
+        }else{
+            ArrayDataPrincipale.push(newPlante);
+        }
+        delete containerForm.dataset.editId ;
+
+        // ArrayDataPrincipale.push(newPlante);
         renderPlantes();
         HideModal();
 

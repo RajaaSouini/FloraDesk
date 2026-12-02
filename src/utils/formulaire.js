@@ -5,6 +5,8 @@ export function remplirForm (plante){
     document.getElementById('quantite').value = plante.quantity ;
     document.getElementById('prix').value = plante.price ;
     document.getElementById('image').value = plante.image ;
+
+    document.querySelector('aside').dataset.editId = plante.id ;
 }
 
 export function viderForm(){
@@ -14,5 +16,7 @@ export function viderForm(){
     document.getElementById('quantite').value ="" ;
     document.getElementById('prix').value = "" ;
     document.getElementById('image').value = "" ;
+
+    delete document.querySelector('aside').dataset.editId ;
 
 }

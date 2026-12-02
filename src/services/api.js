@@ -7,6 +7,7 @@ export async function chargerData(){
     }
 
     const data = await response.json();
+    console.log(data);
     return data.plants ;
 }
 

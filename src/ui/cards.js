@@ -1,11 +1,11 @@
 import { ArrayDataPrincipale } from "../app.js";
 
-export function renderPlantes(){
+export function renderPlantes(liste = ArrayDataPrincipale){
     const containerCards = document.querySelector('#cards-container');
 
     containerCards.innerHTML = "";
 
-    ArrayDataPrincipale.forEach((plant) => 
+    liste.forEach((plant) => 
     containerCards.innerHTML += `
         <article data-id="${plant.id}" class="bg-white border border-[#A9B8A6] m-4 p-4 rounded-xl flex flex-col gap-8">
                 <div class="flex gap-4">

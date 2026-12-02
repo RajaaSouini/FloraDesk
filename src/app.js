@@ -3,6 +3,7 @@ import { renderPlantes } from "./ui/cards.js";
 import { HideModal, ShowModal } from "./ui/modal.js";
 import { actions } from "./utils/actions.js";
 import { ajouterPlante } from "./utils/ajouter.js";
+import { rechercher } from "./utils/filter.js";
 import { viderForm } from "./utils/formulaire.js";
 
 export const ArrayDataPrincipale =await chargerData();
@@ -12,7 +13,8 @@ const fermerModal = document.getElementById('fermerModal');
 function init(){
     try{
         //afficher les cartes
-        renderPlantes();
+       renderPlantes();
+       rechercher();
         //show and hide modal functions
         //btnAjout.addEventListener('click' , ShowModal);
         btnAjout.addEventListener('click' , function(){

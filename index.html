@@ -109,10 +109,10 @@
             </div>
         </section>
         <section class="grid grid-cols-2 lg:grid-cols-4 gap-4 m-4 p-4 bg-white rounded-xl border border-[#A9B8A6]">
-            <input type="text" placeholder="Chercher une plante"
+            <input id="inputRecherche" type="text" placeholder="Chercher une plante"
                 class="col-span-2 w-full border border-[#A9B8A6] rounded-xl p-2 bg-white">
 
-            <select name="categorie" id="categorie"
+            <select itemid="categSearch" name="categorie" id="categorie"
                     class="w-full border border-[#A9B8A6] rounded-xl p-2 bg-white">
                 <option value="">Catégorie : toute</option>
                 <option value="">Op1</option>
@@ -120,7 +120,7 @@
                 <option value="">Op3</option>
             </select>
 
-            <select name="tri" id="tri"
+            <select itemid="nameSearch" name="tri" id="tri"
                     class="w-full border border-[#A9B8A6] rounded-xl p-2 bg-white">
                 <option value="">Nom (A-Z)</option>
                 <option value="">A-Z</option>
