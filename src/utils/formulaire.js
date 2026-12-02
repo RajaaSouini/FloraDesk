@@ -24,4 +24,6 @@ export function viderForm(){
     document.getElementById('prix').value = "" ;
     document.getElementById('image').value = "" ;      
     idEnEdit = null ;
+
+    document.querySelectorAll('.error-msg').forEach(el => el.textContent = "");
 }
