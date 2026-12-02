@@ -1,7 +1,9 @@
 import { ArrayDataPrincipale } from "../app.js";
+import { sauvegarderPlantes } from "../services/storage.js";
 import { renderPlantes } from "../ui/cards.js";
 import { ShowModal } from "../ui/modal.js";
 import { remplirForm } from "./formulaire.js";
+import { statistiques } from "./statistique.js";
 
 export function actions(){
     document.addEventListener('click' , (event)=>{
@@ -17,17 +19,22 @@ export function actions(){
 
         const action = btnClique.dataset.action ;
         
-        if(action === "supprimer"){
+        if(action === "supprimer"){  
             
-            ArrayDataPrincipale.splice(index , 1);
+            const confirmer = confirm('voulez vous vraiment supprimer la plante');
+            if(confirmer){
+                ArrayDataPrincipale.splice(index , 1);
+                sauvegarderPlantes(ArrayDataPrincipale);
+                renderPlantes();
+                statistiques();
+            }
             renderPlantes();
         }
 
         if(action === "modifier"){
-            ShowModal();
-            const plante = ArrayDataPrincipale[index];
-
+            const plante = ArrayDataPrincipale[index];        
             remplirForm(plante);
+            ShowModal();
         }
     })
 }

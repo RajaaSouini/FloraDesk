@@ -1,4 +1,5 @@
 import { chargerData } from "./services/api.js";
+import { chargerPlantes } from "./services/storage.js";
 import { renderPlantes } from "./ui/cards.js";
 import { HideModal, ShowModal } from "./ui/modal.js";
 import { actions } from "./utils/actions.js";
@@ -7,7 +8,7 @@ import { rechercher } from "./utils/filter.js";
 import { viderForm } from "./utils/formulaire.js";
 import { statistiques } from "./utils/statistique.js";
 
-export const ArrayDataPrincipale =await chargerData();
+export const ArrayDataPrincipale =chargerPlantes() ?? await chargerData();
 const btnAjout = document.getElementById('btn-ajout');
 const fermerModal = document.getElementById('fermerModal');
 
@@ -23,7 +24,10 @@ function init(){
             viderForm();
             ShowModal();
         });
-        fermerModal.addEventListener('click' , HideModal);
+        fermerModal.addEventListener('click' , function(){
+            viderForm();
+            HideModal();
+        });
         //appel d ajout 
         ajouterPlante();
         actions();

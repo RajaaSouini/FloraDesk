@@ -1,12 +1,19 @@
+let idEnEdit = null ;//mode ajout
+
+export function envoyeridEnEdit(){
+    return idEnEdit ;
+}
+export function avoirIdEnEdit(id){
+    idEnEdit = id ;
+}
 export function remplirForm (plante){
     document.getElementById('nom').value = plante.name;
     document.getElementById('exposition').value = plante.exposition ;
     document.getElementById('categorie').value = plante.category ;
     document.getElementById('quantite').value = plante.quantity ;
     document.getElementById('prix').value = plante.price ;
-    document.getElementById('image').value = plante.image ;
-
-    document.querySelector('aside').dataset.editId = plante.id ;
+    
+    idEnEdit = plante.id ;
 }
 
 export function viderForm(){
@@ -15,8 +22,8 @@ export function viderForm(){
     document.getElementById('categorie').value = "" ;
     document.getElementById('quantite').value ="" ;
     document.getElementById('prix').value = "" ;
-    document.getElementById('image').value = "" ;
+    document.getElementById('image').value = "" ;      
+    idEnEdit = null ;
 
-    delete document.querySelector('aside').dataset.editId ;
-
+    document.querySelectorAll('.error-msg').forEach(el => el.textContent = "");
 }

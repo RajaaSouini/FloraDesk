@@ -27,12 +27,12 @@
             <div class="flex flex-col gap-4">
                 <label for="name" class="text-[#1F6B3A] font-mono">Nom de la plante</label>
                 <input id="nom" type="text" class="border border-[#1F6B3A] rounded-xl p-2">
-                <span class="error-msg text-[#8F1C13]">error msg</span>
+                <span id="nom-error" class="error-msg text-[#8F1C13]"></span>
             </div>
             <div  class="flex flex-col gap-4">
                 <label for="" class="text-[#1F6B3A] font-mono">Exposition</label>
                 <input id="exposition" type="text" class="border border-[#1F6B3A] rounded-xl  p-2">
-                <span class="error-msg text-[#8F1C13]"></span>
+                <span id="exp-error" class="error-msg text-[#8F1C13]"></span>
             </div>
             <div  class="flex flex-col gap-4">
                 <label for="" class="text-[#1F6B3A] font-mono">Catégorie</label>
@@ -41,17 +41,17 @@
                     <option value="">deuxieme</option>
                     <option value="">troixieme</option>
                 </select>
-                <span class="error-msg text-[#8F1C13]"></span>
+                <span id="categ-error" class="error-msg text-[#8F1C13]"></span>
             </div>
             <div  class="flex flex-col gap-4">
                 <label for="" class="text-[#1F6B3A] font-mono">Quantité</label>
-                <input id="quantite" type="number" class="border border-[#1F6B3A] rounded-xl  p-2">
-                <span class="error-msg text-[#8F1C13]"></span>
+                <input id="quantite" type="text" class="border border-[#1F6B3A] rounded-xl  p-2">
+                <span id="qnt-error" class="error-msg text-[#8F1C13]"></span>
             </div>
             <div  class="flex flex-col gap-4">
                 <label for="" class="text-[#1F6B3A] font-mono">Prix</label>
-                <input id="prix" type="number" class="border border-[#1F6B3A] rounded-xl  p-2">
-                <span class="error-msg text-[#8F1C13]"></span>
+                <input id="prix" type="text" class="border border-[#1F6B3A] rounded-xl  p-2">
+                <span id="prix-error" class="error-msg text-[#8F1C13]"></span>
             </div>
             <div  class="flex flex-col gap-4">
                 <label for="" class="text-[#1F6B3A] font-mono">Image</label>
