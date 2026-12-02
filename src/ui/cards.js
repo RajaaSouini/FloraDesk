@@ -5,13 +5,14 @@ export function renderPlantes(liste = ArrayDataPrincipale){
 
     containerCards.innerHTML = "";
 
-    liste.forEach((plant) => 
+    liste.forEach((plant) => {
+    const critique = plant.quantity <= 5 ;
     containerCards.innerHTML += `
         <article data-id="${plant.id}" class="bg-white border border-[#A9B8A6] m-4 p-4 rounded-xl flex flex-col gap-8">
                 <div class="flex gap-4">
                     <img src="${plant.image}" alt="${plant.name}" class="w-[30%] rounded-xl">
                     <div class="flex flex-col gap-4">
-                        <span class="bg-[#B42318] text-white p-1 rounded-xl text-center">Stock critique</span>
+                        ${critique ? '<span class="bg-[#B42318] text-white p-1 rounded-xl text-center">Stock critique</span>' : ""}
                         <div>
                             <h3 class="text-xl font-bold">${plant.name}</h3>
                             <p class="font-mono">${plant.category}</p>
@@ -32,5 +33,7 @@ export function renderPlantes(liste = ArrayDataPrincipale){
                     <button class="text-[#B42318] text-xl border border-[#B42318] p-2 rounded-xl w-[50%]" data-action="supprimer">Supprimer</button>
                 </div>
             </article>
-    `);
+    `
+    }
+    );
 }
