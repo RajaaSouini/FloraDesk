@@ -5,6 +5,7 @@ import { actions } from "./utils/actions.js";
 import { ajouterPlante } from "./utils/ajouter.js";
 import { rechercher } from "./utils/filter.js";
 import { viderForm } from "./utils/formulaire.js";
+import { statistiques } from "./utils/statistique.js";
 
 export const ArrayDataPrincipale =await chargerData();
 const btnAjout = document.getElementById('btn-ajout');
@@ -15,6 +16,7 @@ function init(){
         //afficher les cartes
        renderPlantes();
        rechercher();
+       statistiques();
         //show and hide modal functions
         //btnAjout.addEventListener('click' , ShowModal);
         btnAjout.addEventListener('click' , function(){
