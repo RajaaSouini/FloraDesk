@@ -1,4 +1,5 @@
 import { ArrayDataPrincipale } from "../app.js";
+import { sauvegarderPlantes } from "../services/storage.js";
 import { renderPlantes } from "../ui/cards.js";
 import { ShowModal } from "../ui/modal.js";
 import { remplirForm } from "./formulaire.js";
@@ -23,6 +24,7 @@ export function actions(){
             const confirmer = confirm('voulez vous vraiment supprimer la plante');
             if(confirmer){
                 ArrayDataPrincipale.splice(index , 1);
+                sauvegarderPlantes(ArrayDataPrincipale);
                 renderPlantes();
                 statistiques();
             }

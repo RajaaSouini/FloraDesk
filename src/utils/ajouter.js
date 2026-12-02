@@ -1,4 +1,5 @@
 import { ArrayDataPrincipale } from "../app.js";
+import { sauvegarderPlantes } from "../services/storage.js";
 import { renderPlantes } from "../ui/cards.js";
 import { HideModal } from "../ui/modal.js";
 import { envoyeridEnEdit, viderForm } from "./formulaire.js";
@@ -93,13 +94,15 @@ export function ajouterPlante(){
             }
 
             
-            ArrayDataPrincipale.push(newPlante); 
+            ArrayDataPrincipale.push(newPlante);
         }
         
         renderPlantes();
         statistiques();
         HideModal();
         viderForm();
+
+        sauvegarderPlantes(ArrayDataPrincipale);
 
     })
 }
