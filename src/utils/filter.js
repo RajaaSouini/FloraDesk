@@ -1,37 +1,33 @@
 import { ArrayDataPrincipale } from "../app.js";
 import { renderPlantes } from "../ui/cards.js";
 
-const categorie = document.getElementById('categSearch');
 const nameSearch = document.getElementById('nameSearch');
 
 export function rechercher(){
     const inputRecherche = document.getElementById('inputRecherche');
+    const categorie = document.getElementById('categSearch');
 
-    inputRecherche.addEventListener('input' , ()=> {
+    function apliquerRecherche(){
         const text = inputRecherche.value.toLocaleLowerCase().trim();
+        const categ = categorie.value ;
 
-        const filtres = ArrayDataPrincipale.filter((pl) => pl.name.toLocaleLowerCase().includes(text));
+        const filtres = ArrayDataPrincipale.filter((pl)=> 
+            pl.name.toLowerCase().includes(text) && (categ === '' || pl.category === categ));  
+        
         renderPlantes(filtres);
-    })
+    }
+
+    
+    inputRecherche.addEventListener('input' , apliquerRecherche);
+    categorie.addEventListener('change' , apliquerRecherche);
 }
 /*
 
-<section class="grid grid-cols-2 lg:grid-cols-4 gap-4 m-4 p-4 bg-white rounded-xl border border-[#A9B8A6]">
-            <input id="inputRecherche" type="text" placeholder="Chercher une plante"
-                class="col-span-2 w-full border border-[#A9B8A6] rounded-xl p-2 bg-white">
-
-            <select itemid="categSearch" name="categorie" id="categorie"
+<select id="categSearch" name="categorie" id="categorie"
                     class="w-full border border-[#A9B8A6] rounded-xl p-2 bg-white">
                 <option value="">Catégorie : toute</option>
-                <option value="">Op1</option>
-                <option value="">Op2</option>
-                <option value="">Op3</option>
-            </select>
-
-            <select itemid="nameSearch" name="tri" id="tri"
-                    class="w-full border border-[#A9B8A6] rounded-xl p-2 bg-white">
-                <option value="">Nom (A-Z)</option>
-                <option value="">A-Z</option>
-                <option value="">Z-A</option>
-            </select>
-        </section>*/
+                <option value="Plante d'intérieur">Plante d'intérieur</option>
+                <option value="Arbre fruitier">Arbre fruitier</option>
+                <option value="Succulente">Succulente</option>
+                <option value="Aromatique">Aromatique</option>
+            </select>>*/
