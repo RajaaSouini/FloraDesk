@@ -21,8 +21,11 @@ export function rechercher(){
         }else if(tri === "Prix croissant"){
             filtres.sort((a,b) => a.price - b.price);
         }else if(tri === "Prix décroissant"){
-            filtres.sort((a,b) => b.price - a.price);
-
+            filtres.sort((a,b) => b.price - a.price);      
+        }else if (tri === "stock croissant"){
+            filtres.sort((a,b) => a.quantity - b.quantity);
+        }else if(tri === "stock décroissant"){
+            filtres.sort((a,b) => b.quantity - a.quantity);
         }
         renderPlantes(filtres);
     }

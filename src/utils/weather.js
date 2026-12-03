@@ -7,6 +7,7 @@ export async function getCoordinates(city) {
     const res = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${city}&count=1&language=fr`);
 
     const data = await res.json();
+    console.log(data);
     return data.results[0];
 }
 
@@ -24,16 +25,16 @@ export async function getWeather(latitude , longitude){
 export function showWeather(current , cityName){
     
     cardWeaher.innerHTML = `
-        <p class="text-3xl font-bold">${cityName} ${current.temperature_2m}</p>
-                    <div class="flex flex-col gap-4">
-                        <div class="flex gap-2">
-                            <p>Vent</p>
-                            <span class="font-bold">${current.wind_speed_10m} Km/h</span>
-                        </div>
-                        <div class="flex gap-2">
-                            <p>Pluie</p>
-                            <span class="font-bold">${current.precipitation} mm</span>
-                        </div>
+        <p class="text-3xl font-bold">${cityName} ${current.temperature_2m} °C</p>
+        <div class="flex flex-col gap-4">
+            <div class="flex gap-2">
+                <p>Vent</p>
+                <span class="font-bold">${current.wind_speed_10m} Km/h</span>
+            </div>
+            <div class="flex gap-2">
+                <p>Pluie</p>
+                <span class="font-bold">${current.precipitation} mm</span>
+            </div>
         </div>
     `;
 }

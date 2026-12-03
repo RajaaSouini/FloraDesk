@@ -10,7 +10,7 @@ export function renderPlantes(liste = ArrayDataPrincipale){
     containerCards.innerHTML += `
         <article data-id="${plant.id}" class="bg-white border border-[#A9B8A6] m-4 p-4 rounded-xl flex flex-col gap-8">
                 <div class="flex gap-4">
-                    <img src="${plant.image}" alt="${plant.name}" class="w-[30%] rounded-xl">
+                    <img src="${plant.image}" alt="${plant.name}" class="w-[30%] h-[170px] rounded-xl">
                     <div class="flex flex-col gap-4">
                         ${critique ? '<span class="bg-[#B42318] text-white p-1 rounded-xl text-center">Stock critique</span>' : ""}
                         <div>
