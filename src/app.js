@@ -7,6 +7,7 @@ import { ajouterPlante } from "./utils/ajouter.js";
 import { rechercher } from "./utils/filter.js";
 import { viderForm } from "./utils/formulaire.js";
 import { statistiques } from "./utils/statistique.js";
+import {searchWeather } from "./utils/weather.js";
 
 export const ArrayDataPrincipale =chargerPlantes() ?? await chargerData();
 const btnAjout = document.getElementById('btn-ajout');
@@ -15,9 +16,20 @@ const fermerModal = document.getElementById('fermerModal');
 function init(){
     try{
         //afficher les cartes
-       renderPlantes();
-       rechercher();
-       statistiques();
+        renderPlantes();
+        rechercher();
+        statistiques();
+        //weather affichage
+        const weatherForm = document.querySelector('#weather-form');
+        const weatherInput = document.querySelector('#weather-input');
+
+        searchWeather('Safi');
+        weatherForm.addEventListener('submit' , (e) => {
+            e.preventDefault();
+            searchWeather(weatherInput.value.trim())
+        });
+        //    getCoordinates('Marrakech').then(console.log);
+        //    getWeather(32.2994, -9.2372).then(console.log);
         //show and hide modal functions
         //btnAjout.addEventListener('click' , ShowModal);
         btnAjout.addEventListener('click' , function(){

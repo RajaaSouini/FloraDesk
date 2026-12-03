@@ -86,12 +86,12 @@
 
             <div class="text-[#123A5E] bg-[#E2EEF8] p-4 m-4 rounded-xl flex flex-col gap-8 lg:w-[50%]">
                 <h2 class="text-[#123A5E] text-xl font-bold">Météo de la ferme</h2>
-                <div class="flex gap-8">
-                    <input type="text" placeholder="Nom de la ville" class="bg-white p-2 text-[#8FB2D1] rounded-xl w-[60%] border border-[#123A5E]">
-                    <button type="button" class="bg-[#123A5E] text-white p-2 rounded-xl w-[30%]">Chercher</button>
-                </div>
-                <div class="flex justify-between items-center">
-                    <p class="text-3xl font-bold">19°C</p>
+                <form id="weather-form" class="flex gap-8">
+                    <input id="weather-input" type="text" placeholder="Nom de la ville" class="bg-white p-2 text-[#8FB2D1] rounded-xl w-[60%] border border-[#123A5E]">
+                    <button type="submit" class="bg-[#123A5E] text-white p-2 rounded-xl w-[30%]">Chercher</button>
+                </form>
+                <div id="weather-card" class="flex justify-between items-center">
+                    <!-- <p class="text-3xl font-bold">19°C</p>
                     <div class="flex flex-col gap-4">
                         <div class="flex gap-2">
                             <p>Vent</p>
@@ -101,7 +101,7 @@
                             <p>Pluie</p>
                             <span class="font-bold">0,4 mm</span>
                         </div>
-                    </div>
+                    </div> -->
                 </div>
                 <p class="bg-white p-4 rounded-xl font-bold">
                     Risque de pluie : réduire l'arrosage extérieur.
