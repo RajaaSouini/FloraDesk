@@ -27,21 +27,3 @@ export function statistiques(){
     const prixTot = ArrayDataPrincipale.reduce((total , elem)=> total + Number(elem.quantity) * Number(elem.price) ,0)
     valeurstock.textContent = prixTot + " DH" ;
 }
-
-/*
- <div class="font-mono bg-white p-4 rounded-xl border border-[#A9B8A6] ">
-                    <p>Références</p>
-                    <span id="reference" class="text-2xl">8</span>
-                </div>
-                <div class="font-mono bg-white  p-4 rounded-xl border border-[#A9B8A6] ">
-                    <p>Unités en stock</p>
-                    <span id="unites" class="text-2xl">161</span>
-                </div>
-                <div class="font-mono bg-white p-4 rounded-xl border border-[#A9B8A6] ">
-                    <p>Valeur du stock</p>
-                    <span id="valeurstock" class="text-2xl">9885 DH</span>
-                </div>
-                <div class="font-mono bg-white p-4 rounded-xl border border-[#A9B8A6] ">
-                    <p>Stock critique</p>
-                    <span id="stockCritique" class="text-2xl">3</span>
-                </div> */

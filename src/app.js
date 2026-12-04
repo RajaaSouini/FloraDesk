@@ -11,8 +11,7 @@ import { statistiques } from "./utils/statistique.js";
 import {chargerVille, searchWeather } from "./utils/weather.js";
 import {showError , hideError} from "./ui/error.js"
 
-export let ArrayDataPrincipale = [];
-// export const ArrayDataPrincipale =chargerPlantes() ;
+export let ArrayDataPrincipale = [];   
 const btnAjout = document.getElementById('btn-ajout');
 const fermerModal = document.getElementById('fermerModal');
 
@@ -36,8 +35,7 @@ async function init(){
         });
         //    getCoordinates('Marrakech').then(console.log);
         //    getWeather(32.2994, -9.2372).then(console.log);
-        //show and hide modal functions
-        //btnAjout.addEventListener('click' , ShowModal);
+        //show and hide modal functions      
         btnAjout.addEventListener('click' , function(){
             viderForm();
             ShowModal();
