@@ -100,7 +100,7 @@ export function ajouterPlante(){
         renderPlantes();
         statistiques();
         HideModal();
-         viderForm();
+        viderForm();   
 
         sauvegarderPlantes(ArrayDataPrincipale);
 

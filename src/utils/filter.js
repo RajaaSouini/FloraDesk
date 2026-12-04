@@ -15,9 +15,29 @@ export function rechercher(){
             pl.name.toLowerCase().includes(text) && (categ === '' || pl.category === categ));  
         
         if(tri === "A-Z"){
+            // filtres.sort((a,b) =>
+            // {
+            //     const nom1 = a.name.toLowerCase();
+            //     const nom2 = b.name.toLowerCase();
+            //     if( nom1 < nom2) return -1 ;
+            //     if(nom1 > nom2) return 1 ;
+            //     return 0 ;
+            // }
+            // );
             filtres.sort((a,b) => a.name.localeCompare(b.name));
+
         }else if(tri === "Z-A"){
+            // filtres.sort((a,b) => 
+            //     {
+            //     const nom1 = a.name.toLowerCase();
+            //     const nom2 = b.name.toLowerCase();
+            //     if( nom1 > nom2) return -1 ;
+            //     if(nom1 < nom2) return 1 ;
+            //     return 0 ;
+            // }
+            // );
             filtres.sort((a,b) => b.name.localeCompare(a.name));
+
         }else if(tri === "Prix croissant"){
             filtres.sort((a,b) => a.price - b.price);
         }else if(tri === "Prix décroissant"){
