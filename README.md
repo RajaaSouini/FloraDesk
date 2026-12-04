@@ -127,3 +127,23 @@ Bordure du champ météo	#8FB2D1
 ### font de texte
 
 font-bold / font-mono
+
+## Captures du projet 
+
+La page d'accueil
+![Mon écran](./assets/images/capDesktop.png)
+
+Formulaire d'ajout 
+![Mon écran](./assets/images/formAjout.png)
+
+Statistiques
+![Mon écran](./assets/images/statiqtique.png)
+
+Carte weather
+![Mon écran](./assets/images/weather.png)
+
+Responsivité sur petites tailles 
+![Mon écran](./assets/images/tele.png)
+
+Responsivité sur tailles mediums 
+![Mon écran](./assets/images/medu.png)
