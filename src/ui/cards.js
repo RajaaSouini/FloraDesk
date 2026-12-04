@@ -8,22 +8,20 @@ export function renderPlantes(liste = ArrayDataPrincipale){
     liste.forEach((plant) => {
     const critique = plant.quantity <= 5 ;
     containerCards.innerHTML += `
-        <article data-id="${plant.id}" class="bg-white border border-[#A9B8A6] m-4 p-4 rounded-xl flex flex-col gap-8">
+        <article data-id="${plant.id}" class="bg-white border border-[#A9B8A6] m-4 p-4 rounded-xl flex flex-col  gap-8 shadow-sm hover:shadow-lg transition">
                 <div class="flex gap-4">
-                    <img src="${plant.image}" alt="${plant.name}" class="w-[30%] h-[170px] rounded-xl">
+                    <img src="${plant.image}" alt="${plant.name}" class="w-[34%] h-[170px] rounded-xl ">
                     <div class="flex flex-col gap-4">
-                        ${critique ? '<span class="bg-[#B42318] text-white p-1 rounded-xl text-center">Stock critique</span>' : ""}
+                        <span class=" bg-[#B42318] text-center text-white px-3 py-1 rounded-full ${critique ? 'bg-[#B42318] text-white' : 'invisible'}">Stock critique</span>
                         <div>
                             <h3 class="text-xl font-bold">${plant.name}</h3>
-                            <p class="font-mono">${plant.category}</p>
+                            <p class="font-mono text-sm">${plant.category}</p>
                             <p class="font-mono">${plant.exposition}</p>
                         </div>
-                        <div class="flex justify-between items-center font-bold gap-2">
+                        <div class="flex  items-center font-bold gap-2">
                             <p class="text-[#B42318]">${plant.quantity} unités /</p>
-                            <div class="flex gap-2 items-center">
-                                <button class="border border-[#1F6B3A] p-1 rounded-full">-</button>
-                                <p>${plant.price} DH</p>
-                                <button class="border border-[#1F6B3A] p-1 rounded-full">+</button>
+                            <div class="flex gap-2">   
+                                <p>${plant.price} DH</p>       
                             </div>
                         </div>
                     </div>
@@ -37,3 +35,5 @@ export function renderPlantes(liste = ArrayDataPrincipale){
     }
     );
 }
+
+// ${critique ? '<span class="self-start bg-[#B42318] text-xs text-white px-3 py-1 rounded-full ">Stock critique</span>' : ""}
