@@ -9,15 +9,18 @@ import { rechercher } from "./utils/filter.js";
 import { viderForm } from "./utils/formulaire.js";
 import { statistiques } from "./utils/statistique.js";
 import {searchWeather } from "./utils/weather.js";
+import {showError , hideError} from "./ui/error.js"
 
-export const ArrayDataPrincipale =chargerPlantes() ?? await chargerData();
+export let ArrayDataPrincipale = [];
 // export const ArrayDataPrincipale =chargerPlantes() ;
 const btnAjout = document.getElementById('btn-ajout');
 const fermerModal = document.getElementById('fermerModal');
 
-function init(){
+async function init(){
     showLoader();
+    hideError();
     try{
+       ArrayDataPrincipale = chargerPlantes() ?? await chargerData();
         //afficher les cartes
         renderPlantes();
         rechercher();
@@ -49,6 +52,7 @@ function init(){
 
     }catch(error){
         console.log(error);
+        showError("Impossible de charger data");
     }finally{
         hideLoader();
     }
