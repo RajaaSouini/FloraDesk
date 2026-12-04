@@ -42,6 +42,9 @@ export function showWeather(current , cityName){
 
 
 
+export function chargerVille(){
+    return localStorage.getItem('dernierVille') ?? "safi" ;
+}
 
 export async function searchWeather(city){
     const place = await getCoordinates(city);
@@ -53,6 +56,8 @@ export async function searchWeather(city){
 
     const current = await getWeather(place.latitude , place.longitude);
     showWeather(current , place.name);
+
+    localStorage.setItem('dernierVille' , place.name);
 }
 
 export function getWeatherDescription(code){

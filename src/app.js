@@ -8,7 +8,7 @@ import { ajouterPlante } from "./utils/ajouter.js";
 import { rechercher } from "./utils/filter.js";
 import { viderForm } from "./utils/formulaire.js";
 import { statistiques } from "./utils/statistique.js";
-import {searchWeather } from "./utils/weather.js";
+import {chargerVille, searchWeather } from "./utils/weather.js";
 import {showError , hideError} from "./ui/error.js"
 
 export let ArrayDataPrincipale = [];
@@ -29,7 +29,7 @@ async function init(){
         const weatherForm = document.querySelector('#weather-form');
         const weatherInput = document.querySelector('#weather-input');
 
-        searchWeather('Safi');
+        searchWeather(chargerVille());
         weatherForm.addEventListener('submit' , (e) => {
             e.preventDefault();
             searchWeather(weatherInput.value.trim())
@@ -52,7 +52,7 @@ async function init(){
 
     }catch(error){
         console.log(error);
-        showError("Impossible de charger data");
+        showError("Erreur l hors de chargement des cartes");
     }finally{
         hideLoader();
     }
