@@ -130,7 +130,7 @@ font-bold / font-mono
 
 ## Captures du projet 
 
-La page d'accueil
+La page d'accueil :
 ![Mon écran](./assets/images/capDesktop.png)
 
 Formulaire d'ajout 

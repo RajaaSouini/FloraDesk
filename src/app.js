@@ -1,6 +1,7 @@
 import { chargerData } from "./services/api.js";
 import { chargerPlantes } from "./services/storage.js";
 import { renderPlantes } from "./ui/cards.js";
+import { hideLoader, showLoader } from "./ui/loader.js";
 import { HideModal, ShowModal } from "./ui/modal.js";
 import { actions } from "./utils/actions.js";
 import { ajouterPlante } from "./utils/ajouter.js";
@@ -10,10 +11,12 @@ import { statistiques } from "./utils/statistique.js";
 import {searchWeather } from "./utils/weather.js";
 
 export const ArrayDataPrincipale =chargerPlantes() ?? await chargerData();
+// export const ArrayDataPrincipale =chargerPlantes() ;
 const btnAjout = document.getElementById('btn-ajout');
 const fermerModal = document.getElementById('fermerModal');
 
 function init(){
+    showLoader();
     try{
         //afficher les cartes
         renderPlantes();
@@ -46,6 +49,8 @@ function init(){
 
     }catch(error){
         console.log(error);
+    }finally{
+        hideLoader();
     }
 }
 init();
