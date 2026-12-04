@@ -1,5 +1,6 @@
 const urlApi = './data/data.json' ;
 export async function chargerData(){
+
     const response = await fetch (urlApi);
 
     if(!response.ok){
