@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="./src/output.css" rel="stylesheet">
+</head>
+<body class="bg-[#F3F6F0]">
+    <header>
+        <nav class="flex justify-between  bg-white p-4">
+            <div class="flex items-center gap-4">
+                <img src="./assets/icons/feuille.png" alt="Logo de la page" class="size-12 bg-[#F3F6F0] p-2 rounded-xl ">
+                <h1 class="text-2xl font-bold">FloraDesk</h1>
+            </div>
+            <button id="btn-ajout"><img src="./assets/icons/ajouter-un-symbole-en-croix.png" alt="Icon ajouter-un-symbole-en-croix" class="size-12  bg-[#F3F6F0] p-2 rounded-xl"></button>
+        </nav>
+        
+    </header>
+    <aside id="formulaire-ajout" class="hidden fixed inset-0  backdrop-blur-sm  z-50 overflow-y-auto   border mx-auto border-[#A9B8A6] bg-white w-[90%] p-4 m-4 rounded-xl md:w-[60%] lg:w-[40%] backdrop-blur-sm ">
+        <div class="mb-10">
+            <p class="text-[#A9B8A6] ">NOUVELLE REFERENCE</p>
+            <h2 class="text-[#12301F] font-bold text-2xl">Ajouter une plante</h2>
+            <p class="text-[#A9B8A6]">Renseignez les informations de votre inventaire</p>
+        </div>
+        <form action="" class="flex flex-col gap-8">
+            <div class="flex flex-col gap-4">
+                <label for="name" class="text-[#1F6B3A] font-mono">Nom de la plante</label>
+                <input id="nom" type="text" class="border border-[#1F6B3A] rounded-xl p-2">
+                <span id="nom-error" class="error-msg text-[#8F1C13]"></span>
+            </div>
+            <div  class="flex flex-col gap-4">
+                <label for="" class="text-[#1F6B3A] font-mono">Exposition</label>
+                <input id="exposition" type="text" class="border border-[#1F6B3A] rounded-xl  p-2">
+                <span id="exp-error" class="error-msg text-[#8F1C13]"></span>
+            </div>
+            <div  class="flex flex-col gap-4">
+                <label for="" class="text-[#1F6B3A] font-mono">Catégorie</label>
+                <select  name="" id="categorie" class="text-black border border-[#1F6B3A] rounded-xl  p-2">
+                    <option value="">premiere option</option>
+                    <option value="">deuxieme</option>
+                    <option value="">troixieme</option>
+                </select>
+                <span id="categ-error" class="error-msg text-[#8F1C13]"></span>
+            </div>
+            <div  class="flex flex-col gap-4">
+                <label for="" class="text-[#1F6B3A] font-mono">Quantité</label>
+                <input id="quantite" type="text" class="border border-[#1F6B3A] rounded-xl  p-2">
+                <span id="qnt-error" class="error-msg text-[#8F1C13]"></span>
+            </div>
+            <div  class="flex flex-col gap-4">
+                <label for="" class="text-[#1F6B3A] font-mono">Prix</label>
+                <input id="prix" type="text" class="border border-[#1F6B3A] rounded-xl  p-2">
+                <span id="prix-error" class="error-msg text-[#8F1C13]"></span>
+            </div>
+            <div  class="flex flex-col gap-4">
+                <label for="" class="text-[#1F6B3A] font-mono">Image</label>
+                <input id="image" type="file" class="border border-[#1F6B3A] rounded-xl  p-2">
+                <span class="error-msg text-[#8F1C13]"></span>
+            </div>
+            <button data-action="ajouter" id="ajouter" class="bg-[#1F6B3A] text-white p-4 rounded-xl">Ajouter plante</button>
+            <button data-action="fermerModal" id="fermerModal" class="bg-white text-[#1F6B3A] border border-[#1F6B3A] p-4 rounded-xl">Annuler</button>
+        </form>
+
+    </aside>
+    <main>
+        <section class="lg:flex items-center lg:justify-around">
+            <div class="flex flex-col text-center p-4 gap-4 justify-around md:flex md:flex-row">
+                <div class="font-mono bg-white p-4 rounded-xl border border-[#A9B8A6] ">
+                    <p>Unités en stock</p>
+                    <span id="reference" class="text-2xl">8</span>
+                </div>
+                <div class="font-mono bg-white  p-4 rounded-xl border border-[#A9B8A6] ">
+                    <p>Nombre de plantes</p>
+                    <span id="plantes" class="text-2xl">161</span>
+                </div>
+                <div class="font-mono bg-white p-4 rounded-xl border border-[#A9B8A6] ">
+                    <p>Valeur du stock</p>
+                    <span id="valeurstock" class="text-2xl">9885 DH</span>
+                </div>
+                <div class="font-mono bg-white p-4 rounded-xl border border-[#A9B8A6] ">
+                    <p>Stock critique</p>
+                    <span id="stockCritique" class="text-2xl">3</span>
+                </div>
+            </div>
+
+            <div class="text-[#123A5E] bg-[#E2EEF8] p-4 m-4 rounded-xl flex flex-col gap-8 lg:w-[50%]">
+                <h2 class="text-[#123A5E] text-xl font-bold">Météo de la ferme</h2>
+                <form id="weather-form" class="flex gap-8">
+                    <input id="weather-input" type="text" placeholder="Nom de la ville" class="bg-white p-2 text-[#8FB2D1] rounded-xl w-[60%] border border-[#123A5E]">
+                    <button type="submit" class="bg-[#123A5E] text-white p-2 rounded-xl w-[30%]">Chercher</button>
+                </form>
+                <div id="weather-card" class="flex justify-between items-center">
+
+                </div>
+                <p id="description" class="bg-white p-4 rounded-xl font-bold">
+                </p>
+            </div>
+        </section>
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-4 m-4 p-4 bg-white rounded-xl border border-[#A9B8A6]">
+            <input id="inputRecherche" type="text" placeholder="Chercher une plante"
+                class="col-span-2 w-full border border-[#A9B8A6] rounded-xl p-2 bg-white">
+
+            <select id="categSearch" name="categorie" 
+                    class="w-full border border-[#A9B8A6] rounded-xl p-2 bg-white">
+                <option value="">Catégorie : toute</option>
+                <option value="Plante d'intérieur">Plante d'intérieur</option>
+                <option value="Arbre fruitier">Arbre fruitier</option>
+                <option value="Succulente">Succulente</option>
+                <option value="Aromatique">Aromatique</option>
+            </select>
+
+            <select id="nameSearch" name="tri" 
+                    class="w-full border border-[#A9B8A6] rounded-xl p-2 bg-white">
+                <option value="">Sort plante by</option>
+                <option value="A-Z">A-Z</option>
+                <option value="Z-A">Z-A</option>
+                <option value="Prix décroissant">Prix décroissant</option>
+                <option value="Prix croissant">Prix croissant</option>
+                <option value="stock décroissant">stock décroissant</option>
+                <option value="stock croissant">stock croissant</option>
+            </select>
+        </section>
+        <!--Loader-->
+        <div id="loader" class=" p-6 text-center hidden">
+            <div class="mx-auto h-8 w-8 animate-spin rounded-full border-4 border-gray-300 border-t-red-500" ></div>
+            <p class="mt-2 text-black">Chargement ...</p>
+        </div>
+        <!--Message d'erreur-->
+        <div id="error" class=" p-6 text-center">
+            <p id="error-message" class="text-red-400 font-bold text-2xl"></p>  
+        </div>
+        <section class="md:grid md:grid-cols-2 lg:grid lg:grid-cols-4" id="cards-container">
+            
+        </section>
+
+    </main>
+    <script src="./src/app.js" type="module"></script>
+</body>
+</html>
